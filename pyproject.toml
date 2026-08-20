@@ -33,4 +33,5 @@ dependencies = [
     "loguru>=0.7.3",
     "pydantic>=2.10.6",
     "langchain-community>=0.4.2",
+    "rank-bm25>=0.2.2",
 ]
