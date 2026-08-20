@@ -3,8 +3,18 @@ from typing import TypedDict, List, Dict
 from .research_agent import ResearchAgent
 from .verification_agent import VerificationAgent
 from .relevance_checker import RelevanceChecker
-from langchain.schema import Document
-from langchain.retrievers import EnsembleRetriever
+try:
+    from langchain_core.documents import Document
+except ImportError:
+    from langchain.schema import Document
+
+try:
+    from langchain.retrievers import EnsembleRetriever
+except ImportError:
+    try:
+        from langchain_community.retrievers import EnsembleRetriever
+    except ImportError:
+        from langchain_classic.retrievers import EnsembleRetriever
 import logging
 
 logger = logging.getLogger(__name__)
