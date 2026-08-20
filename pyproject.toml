@@ -1,7 +1,36 @@
 [project]
 name = "chat-docs"
 version = "0.1.0"
-description = "Add your description here"
+description = "Chat with your documents using local Ollama models"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    # --- Core LangChain (1.x line, required for langchain-ollama>=1.1.0) ---
+    "langchain>=1.0.7,<2.0.0",
+    "langchain-core>=1.2.21,<2.0.0",
+    "langchain-text-splitters>=1.0.0,<2.0.0",
+    "langgraph>=1.0.3,<2.0.0",
+    "langsmith>=0.4.43,<0.5.0",
+    # --- Ollama integration (LLM + embeddings, fully local) ---
+    "langchain-ollama>=1.1.0,<2.0.0",
+    "ollama>=0.6.2",
+    # --- Vector store ---
+    "langchain-chroma>=0.2.0",
+    "chromadb>=0.6.3",
+    # --- Document parsing / loading ---
+    "docling>=2.15.0",
+    "unstructured>=0.16.17",
+    "pypdf>=5.2.0",
+    "python-docx>=1.1.2",
+    "python-pptx>=1.0.2",
+    "openpyxl>=3.1.5",
+    # --- App / UI layer ---
+    "gradio>=5.13.2",
+    "fastapi>=0.115.7",
+    "uvicorn>=0.34.0",
+    # --- Utilities ---
+    "python-dotenv>=1.0.1",
+    "loguru>=0.7.3",
+    "pydantic>=2.10.6",
+    "langchain-community>=0.4.2",
+]
