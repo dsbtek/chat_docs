@@ -2,7 +2,10 @@ import json  # Import for JSON serialization
 from langchain_ollama import ChatOllama
 from config.settings import settings
 from typing import Dict, List
-from langchain.schema import Document
+try:
+    from langchain_core.documents import Document
+except ImportError:
+    from langchain.schema import Document
 
 class VerificationAgent:
     def __init__(self):

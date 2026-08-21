@@ -7,3 +7,6 @@ app.log
 .DS_Store
 .gradio
 /data/*
+/document_cache/*
+.cache/*
+.venv

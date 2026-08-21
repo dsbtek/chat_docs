@@ -4,8 +4,13 @@ from langchain_community.vectorstores import Chroma
 from langchain_ollama import OllamaEmbeddings
 # pyrefly: ignore [missing-import]
 from langchain_community.retrievers import BM25Retriever
-# pyrefly: ignore [missing-import]
-from langchain.retrievers import EnsembleRetriever
+try:
+    from langchain.retrievers import EnsembleRetriever
+except ImportError:
+    try:
+        from langchain_community.retrievers import EnsembleRetriever
+    except ImportError:
+        from langchain_classic.retrievers import EnsembleRetriever
 from config.settings import settings
 import logging
 

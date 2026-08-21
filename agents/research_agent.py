@@ -1,8 +1,10 @@
 # pyrefly: ignore [missing-import]
 from langchain_ollama import ChatOllama
 from typing import Dict, List
-# pyrefly: ignore [missing-import]
-from langchain.schema import Document
+try:
+    from langchain_core.documents import Document
+except ImportError:
+    from langchain.schema import Document
 from config.settings import settings
 import json
 
